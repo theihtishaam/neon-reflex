@@ -1,0 +1,22 @@
+name: Neon-Reflex checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test engine.test.js replay.test.js duel.test.js pace.test.js
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - run: node booth-check.cjs
+      - run: node booth-duel.cjs
+      - run: node booth-relay.cjs
+        env:
+          NEON_PAIRS: '30'
