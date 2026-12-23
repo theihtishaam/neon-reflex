@@ -1,0 +1,61 @@
+/* Shot review and audience highlight. */
+#liveMoment{display:inline-block;margin:2vh auto 0;padding:8px 12px;background:#e7ff52;color:#180f38;border-radius:6px;font-size:.78em}
+.bars .keyBar{box-shadow:0 0 0 1px #fff,0 0 8px #fff8}
+#film{color:var(--ice);min-height:50px}
+#replay{color:white;background:linear-gradient(136deg,#1d193d,#100f28 78%);border:1px solid #acacda50;border-radius:22px;width:min(94vw,840px);max-width:none;max-height:95dvh;padding:clamp(15px,3vw,32px);box-shadow:0 25px 100px #0009;overscroll-behavior:contain}
+#replay::backdrop{background:#060517df}
+#replay:focus-visible{outline:2px solid white}
+.filmHeader,.filmControls,.filmFooter{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#filmClose,#prevRing,#nextRing{width:44px;padding:0;flex-shrink:0}
+#prevRing svg{transform:rotate(180deg)}
+#replay button:disabled{opacity:.42;cursor:default;transform:none}
+#filmTitle{font-size:clamp(26px,4.6vw,48px);margin:.28em 0 .12em}
+#filmMoment,#filmAward{color:var(--lime)}
+#filmLayout{display:grid;grid-template-columns:1fr 30%;align-items:center;gap:4%;margin:clamp(10px,2.8vh,28px) 0}
+#filmMap{background-color:#0b0a21;background-image:radial-gradient(circle,#c6bdff30 1px,transparent 1.25px),radial-gradient(ellipse at 50% 40%,#31256a6b,transparent 84%);background-size:20px 20px,cover;border:1px solid #eeeaff26;border-radius:12px;min-width:0;overflow:hidden}
+#filmField{display:block;width:100%;height:auto;max-height:39vh;color:#ffc339;stroke:none}
+#filmMap[data-outcome=late] #shotSpot{color:#ff7894}
+#filmKey{text-align:center;background:#201d405e;border-top:1px solid #eeeaff15;color:#e1deff;font:600 clamp(10px,1.1vw,13px) var(--mono);padding:9px 0}
+.filmStats{font:600 clamp(12px,1.45vw,17px)/1.6 var(--mono);color:#c4bfde}
+#filmAward{display:block;font:italic 1000 clamp(20px,3vw,35px)/1.2 var(--heavy);letter-spacing:-.04em;margin:.18em 0 .32em}
+#filmScore{margin-top:15px;border-top:1px solid #dedaff4d;padding-top:12px;color:white}
+#filmRival{color:var(--amber);font-size:.87em}
+#filmSeek{display:block;flex:1;width:0;height:44px;margin:0;accent-color:var(--lime);cursor:pointer;touch-action:pan-y}
+#filmSeek:focus-visible{outline:2px solid white;outline-offset:2px}
+.filmFooter{margin-top:clamp(10px,2vh,30px)}
+#filmJump{color:var(--ice)}
+#filmTimer{color:#aaa8cd;font:600 12px var(--mono)}
+#filmExit{color:#120f26;background:var(--lime);border:none}
+@media(max-width:580px) and (min-height:481px), (max-width:489px){
+  #end .actions{gap:6px;width:min(380px,95vw);justify-content:center}
+  #end .actions button{padding:0 12px;min-width:0;min-height:46px;height:48px;font-size:11px;letter-spacing:0}
+  #end .actions #again{font-size:14px}
+  #end .actions #again svg{display:none}
+  #filmLayout{grid-template-columns:auto;gap:10px}
+  .filmStats{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto auto;line-height:1.4;font-size:clamp(11px,3.2vw,15px);gap:3px 2px}
+  #filmAward{grid-area:2/1;font-size:18px;margin:0}
+  #filmScore,#filmRival,#filmAim{margin:0;padding:0;border:0;text-align:right;font-size:inherit}
+  #filmScore{grid-area:1/2}
+  #filmRival{grid-area:2/2}
+  #filmAim{grid-area:3/2}
+  #filmOutcome{grid-area:3/1}
+  #filmKey{padding:6px 0}
+  .filmFooter{gap:5px}
+  .filmFooter button{font-size:10px;padding:0 7px;letter-spacing:.01em}
+  #filmTimer{font-size:10px}
+}
+@media(max-height:480px) and (min-width:490px){
+  #replay{padding:8px 16px;max-height:99dvh;width:min(96vw,720px)}
+  #filmTitle{font-size:22px}
+  #filmMoment{font-size:10px}
+  #filmLayout{grid-template-columns:58% 39%;gap:3%;margin:5px 0}
+  #filmField{max-height:calc(99dvh - 210px)}
+  #filmKey{padding:4px 0}
+  .filmStats{font-size:12px;line-height:1.4}
+  #filmAward{font-size:18px}
+  #filmScore{padding-top:4px;margin-top:3px}
+  .filmFooter{margin-top:2px}
+  #end .actions button{padding:0 9px;font-size:11px}
+  #end .actions #again svg{display:none}
+  #end .actions{gap:6px}
+}

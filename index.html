@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b091c">
+<meta name="description" content="Hit 36 gold rings, follow the diamond and race today's leader in a local, offline arcade challenge.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a123e'/%3E%3Cpath d='M18 3L6 18H14L12 29L26 13H18L22 3Z' fill='%23e7ff52'/%3E%3C/svg%3E">
+<title>Neon Reflex • Flick Trials</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="replay.css">
+<link rel="stylesheet" href="duel.css">
+<link rel="stylesheet" href="pace.css">
+</head>
+<body data-screen="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="mark" viewBox="0 0 54 36"><path fill="currentColor" d="M0 34 19 2h10l5 15L43 2h11L35 34h-9l-6-15-9 15z"/><path fill="currentColor" opacity=".5" d="M0 20 11 2h4L4 20z"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 20V10h6v10zm6 0V4h6v16zm6 0v-7h6v7z"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><path d="M2 3h20v14H2zm10 14v4m-6 0h12"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+ </defs>
+</svg>
+<canvas id="vista" aria-hidden="true"></canvas>
+<div id="shade"></div>
+<header>
+  <div class="brand"><svg><use href="#mark"/></svg> NEON REFLEX</div>
+  <nav>
+    <button class="compact" id="scores" aria-label="Leaderboard" title="Leaderboard"><svg><use href="#bars"/></svg><span>Leaderboard</span></button>
+    <button id="audio" aria-label="Mute audio" title="Mute audio (M)"><svg><use href="#sound"/></svg></button>
+    <button id="full" aria-label="Toggle full screen" title="Toggle full screen"><svg><use href="#expand"/></svg></button>
+    <button id="quit" aria-label="Quit run" title="Quit run (Esc)" hidden><svg><use href="#close"/></svg></button>
+  </nav>
+</header>
+<main id="home">
+  <div class="kicker"><i></i> FLICK TRIALS <span>/</span> 01</div>
+  <h1>NEON<br><em>REFLEX</em></h1>
+  <p>Hit the <b class="gold">gold ring</b>. The <b>white diamond</b><br> shows where it lands next.</p>
+  <div id="startOptions">
+    <button class="primary" id="play">Start run <svg><use href="#arrow"/></svg></button>
+    <button id="sample"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="M11 8L20 14L11 20Z" fill="currentColor" stroke="none"/></svg><span><strong>Try a duel</strong><small>6 rings · sample</small></span></button>
+    <button id="pass" hidden>
+      <span><strong>Beat the split</strong><span id="splitGoal"></span><span id="splitKey"></span></span>
+      <span id="passTime"></span>
+    </button>
+  </div>
+  <div class="specs">36 TARGETS <b>•</b> 3 SPEEDS <b>•</b> UNDER 1 MIN</div>
+</main>
+<section class="center" id="briefing" hidden aria-labelledby="briefTitle">
+  <div class="kicker"><i></i> SAMPLE DUEL <span>/</span> UNRANKED</div>
+  <h2 id="briefTitle">Play the comeback</h2>
+  <div id="story">
+    <div class="chartHead"><strong>Lead by ring</strong><span>Sample race · points</span></div>
+    <div id="storyLine" class="pacePlot"></div>
+    <div id="turn"></div>
+  </div>
+  <p>Hit one warm-up, then all six gold rings.<br>Beat <strong id="beatTime"></strong> without a miss.</p>
+  <div class="actions"><button class="primary" id="accept">Play six <svg><use href="#arrow"/></svg></button><button id="leave">Back</button></div>
+  <div class="specs" id="briefTimer"></div>
+</section>
+<footer id="homeFoot"><div><small>Today’s best</small><strong id="best">—</strong> <span id="champ"></span></div><div id="day"></div></footer>
+<section id="run" hidden>
+  <div class="hud">
+    <div><small id="scoreTitle">Score</small><strong id="points"></strong></div>
+    <div><small>Target</small><strong id="num"></strong></div>
+    <div><small id="streakTitle">Streak</small><strong id="chain"></strong></div>
+  </div>
+  <canvas id="field" aria-label="Aim at the gold ring and click or tap to score"></canvas>
+  <div id="runFoot"><span id="gear"></span><div id="track" aria-hidden="true"></div><span id="guide">◇ NEXT</span></div>
+</section>
+<section class="center" id="end" hidden>
+  <div class="kicker" id="result"></div>
+  <h2 id="total"></h2>
+  <div id="rank"></div>
+  <div class="metrics" id="stats"></div>
+  <div id="review" aria-label="Hits by speed"></div>
+  <div class="race" id="finishRace" hidden>
+    <div class="raceLabel"><span>Point gap by ring</span><span id="finishCaption"></span></div>
+    <div class="bars" id="finishBars" role="img"></div>
+  </div>
+  <div id="insight"></div>
+  <div id="coach" hidden>
+    <div aria-live="polite"><strong id="drillLabel"></strong><span id="drillTip"></span></div>
+    <button id="practice" aria-describedby="drillLabel drillTip" title="Unranked practice. A clean ring is a first-try hit before the deadline.">Train 6</button>
+  </div>
+  <div class="actions"><button class="primary" id="again">Play again <svg><use href="#arrow"/></svg></button><button id="film" hidden aria-haspopup="dialog">Replay</button><button id="menu">Home</button></div>
+  <div class="specs" id="resetInfo"></div>
+</section>
+<section class="center" id="duelResult" hidden aria-labelledby="verdict">
+  <div class="kicker"><i></i> <b id="duelKind">SIX-RING DUEL</b> <span>/</span> UNRANKED</div>
+  <h2 id="verdict" aria-live="polite"></h2>
+  <div id="comparison">
+    <div><small id="rivalName">Previous player</small><strong id="rivalHits"></strong><span id="rivalTime"></span></div>
+    <div><small>Your split</small><strong id="yourHits"></strong><span id="yourTime"></span></div>
+  </div>
+  <div id="paceCard">
+    <div class="chartHead"><strong>Your lead by ring</strong><span id="paceUnit"></span></div>
+    <div id="duelPace" class="pacePlot"></div>
+  </div>
+  <p id="reason"></p>
+  <div class="actions"><button class="primary" id="duelRun">Start full run</button><button id="duelHome">Home</button></div>
+  <div class="specs" id="duelTimer"></div>
+</section>
+<section class="center" id="board" hidden>
+  <div class="kicker" id="boardDate"></div><h2>Leaderboard</h2>
+  <div id="standings">
+    <aside id="live" hidden>
+      <div class="kicker" id="liveLabel"></div>
+      <strong id="livePoints"></strong>
+      <div id="liveDetail"></div>
+      <div id="liveTrack" aria-hidden="true"></div>
+      <div id="liveGap"></div>
+      <div id="liveMoment" hidden></div>
+      <div class="race" id="liveRace" hidden>
+        <div class="raceLabel"><span>Point gap</span><span id="liveCaption"></span></div>
+        <div class="bars" id="liveBars" role="img"></div>
+      </div>
+    </aside>
+    <div id="cast" hidden>
+      <div class="chartHead"><strong>Challenger’s lead</strong><span id="castUnit"></span></div>
+      <div id="crowdPace" class="pacePlot"></div>
+      <div id="castGap"></div>
+    </div>
+    <table aria-label="Today's top ten scores">
+      <thead><tr><th>#</th><th>Player</th><th>Streak</th><th>Accuracy</th><th>Score</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="actions" id="boardActions"><button id="back">Back</button><button id="pop"><svg><use href="#screen"/></svg> Second display</button></div>
+  <p id="popupMessage" role="status"></p>
+  <div id="boardReset" class="specs"></div>
+</section>
+<div id="warning" role="status"></div>
+<dialog id="replay" aria-labelledby="filmTitle">
+  <div class="filmHeader">
+    <div><small id="filmMoment"></small><h2 id="filmTitle">Shot replay</h2></div>
+    <button id="filmClose" aria-label="Close shot replay" autofocus><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="filmLayout">
+    <div id="filmMap">
+      <svg viewBox="0 0 540 295" id="filmField" role="img" aria-label="Course map">
+        <path id="shotPath" fill="none" stroke-dasharray="4 7" stroke="#bbd0fc" stroke-width="2"/>
+        <circle id="lastSpot" r="8" fill="#9fc9ff" opacity=".55" stroke="none"/>
+        <path id="nextSpot" d="M0 -10 L10 0 0 10 -10 0Z" stroke="white" stroke-width="2.6"/>
+        <g id="shotSpot">
+          <circle r="31" fill="#171631" stroke="currentColor" stroke-width="5"/>
+          <path d="M-11 0h22 M0 -11v22" stroke="#fff" stroke-width="1.5"/>
+          <circle id="tapSpot" r="6.2" fill="#e7ff52" stroke="#131126" stroke-width="2"/>
+        </g>
+      </svg>
+      <div id="filmKey">Dot = your hit · Diamond = next</div>
+    </div>
+    <div class="filmStats">
+      <small id="filmStage"></small><strong id="filmAward"></strong>
+      <div id="filmOutcome"></div><div id="filmAim"></div>
+      <div id="filmScore"></div><div id="filmRival"></div>
+    </div>
+  </div>
+  <div class="filmControls">
+    <button id="prevRing" aria-label="Previous ring"><svg><use href="#arrow"/></svg></button>
+    <input type="range" id="filmSeek" min="1" max="36" step="1" aria-label="Review a ring">
+    <button id="nextRing" aria-label="Next ring"><svg><use href="#arrow"/></svg></button>
+  </div>
+  <div class="filmFooter"><button id="filmJump">Key ring</button><span id="filmTimer"></span><button id="filmExit">Results</button></div>
+</dialog>
+<script src="engine.js"></script>
+<script src="duel.js"></script>
+<script src="replay.js"></script>
+<script src="pace.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

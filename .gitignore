@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.neon-qa/
+run-*.json
+.idea/*
+!.idea/inspectionProfiles/
+.idea/inspectionProfiles/*
+!.idea/inspectionProfiles/Neon.xml
+SUBMISSION.md
+*.log
+.private/
