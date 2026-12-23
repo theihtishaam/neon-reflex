@@ -1,20 +1,65 @@
-# Neon Reflex
+<a href="https://neon-reflex.ababiltechnology.com/"><img src="docs/images/welcome.jpg" width="100%" alt="Neon Reflex. Play the 36-ring arcade course or try the six-ring duel."></a>
 
-**Can the next person in line beat the six rings that changed the lead?**
+<p align="center">
+  <strong><a href="https://neon-reflex.ababiltechnology.com/">Play Neon Reflex</a></strong> &nbsp; · &nbsp;
+  <a href="https://youtu.be/nLoxdANhb78">Watch the 2:12 demo</a> &nbsp; · &nbsp;
+  <a href="#run-a-booth">Set up two screens</a> &nbsp; · &nbsp;
+  <a href="CHECKPOINT.md">Test results</a> &nbsp; · &nbsp;
+  <a href="AI_SHOWCASE.md">Inside WebStorm</a>
+</p>
 
-In a ranked run, hit 36 gold rings. The white diamond shows where to go next. The game finds the shot that decided the lead and lets the next visitor take on that stretch in seconds, even after the first player has left.
+# Neon Reflex — Beat the Split
 
-## Try it with one player
+**The person in front of you just took the lead. Can you beat the six rings that decided it?**
 
-Open **index.html** in Chrome with the source folder intact. Choose **Try a duel → Play six**. Hit one warm-up ring, then six measured targets. The sample challenger was three points behind at ring 25 and 19 ahead at ring 26. Beat six clean hits in 2.520 seconds. A clean hit means the first press lands inside the ring. The sample runs through the real scoring system on today's layout and never enters the leaderboard.
+Neon Reflex turns one mouse and a second display into a competition for the whole line. Each player gets the same 36 targets that day. When a round ends, the game finds the turning point and offers the next visitor a short rematch on that exact stretch.
 
-## Play with the people in line
+**Try it now.** Choose [Try a duel → Play six](https://neon-reflex.ababiltechnology.com/) on a fresh station. Hit the warm-up, then the six measured rings. Match six first-try hits and finish in under **2.520 seconds** to beat the sample. No account or installation needed.
 
-No build step, sign-in, asset download or internet is needed.
+## A comeback the crowd can follow
 
-1. Choose **Start run**, press Enter or press Space.
-2. Click or tap inside each gold ring before its outer arc disappears. A miss breaks the streak, but you can retry until time runs out. The diamond previews where to move next.
-3. Check your score, alias and rank. The three splits show how many rings you hit and points you earned at each speed. Select **Play again** to race the same course.
+| Before · three rings in | After · all six rings |
+| :--- | :--- |
+| ![The spectator screen shows a 190 millisecond deficit after three hits.](docs/images/duel-before.jpg) | ![The challenger takes the lead at ring 27 and finishes 360 milliseconds ahead.](docs/images/duel-after.jpg) |
+| Three clean hits, **190 ms behind**. | Six clean hits, **360 ms ahead**. |
+
+The challenger crosses into the lead on the fifth hit and wins in **2.160 seconds**. Both players hit all six cleanly, so the clock decides. The ranked leaderboard stays unchanged. [Watch the turn at 1:41](https://youtu.be/nLoxdANhb78?t=101).
+
+## How to play
+
+<p align="center"><img src="docs/images/aim.jpg" width="78%" alt="A gold target on the right and a white diamond previewing the next target on the left."></p>
+
+1. **Hit the gold ring.** Click or tap anywhere inside it before the outer arc disappears.
+2. **Read the diamond.** It shows the next position. A stray press breaks the streak, but you can retry until time runs out.
+3. **Pass the challenge on.** After a qualifying run, choose **Pass on**. The next visitor has up to a minute from your finish to accept.
+
+<p align="center"><img src="docs/images/pass-on.jpg" width="278" alt="Beat the split. Six clean hits in 2.520 seconds, key ring 26."></p>
+
+## Which ring changed the lead?
+
+| Before · ring 25 | After · ring 26 |
+| :--- | :--- |
+| ![Replay of ring 25 with a three-point deficit.](docs/images/ring-25.jpg) | ![Replay of ring 26 with a 19-point lead.](docs/images/ring-26.jpg) |
+| The challenger trails by **3 points**. | A 210-point hit puts them **19 points ahead**. |
+
+The ranked race compares cumulative points after the same ring. The dot shows where the hit landed, and the diamond marks the next target. Replay jumps to the last lead change. In this race, the game hands rings 23–28 to the next player.
+
+<p align="center"><img src="docs/images/sample.jpg" width="78%" alt="The point gap goes from minus 28 to plus 63 across rings 23 to 28. Ring 26 is highlighted."></p>
+
+## What changes after practice?
+
+The winning shot and the hardest stretch can be different. **Train 6** picked rings 13–18 because the player needed a second try on ring 16.
+
+| Before · ranked run | After · practice |
+| :--- | :--- |
+| ![Five first-try hits out of six in 2.72 seconds.](docs/images/practice-before.jpg) | ![Six first-try hits out of six in 2.40 seconds.](docs/images/practice-after.jpg) |
+| **5/6** clean in **2.72 s** | **6/6** clean in **2.40 s** |
+
+The retry saves 320 ms and fixes the miss. The original **7,116** points stay on the board. These are real game screens captured with scripted inputs for the demo. They illustrate the comparison without making a claim about human performance.
+
+## Run it locally
+
+Open **index.html** in Chrome with the source folder intact. The game needs no build step, account or internet connection. Start with **Enter**, **Space** or **Start run**. A clearly labeled sample makes a duel available even before the first visitor plays.
 
 The second run unlocks the race chart if the first player scored. Each bar compares your cumulative points with the leader after the same ring. Above the line means you were ahead, below means behind, and a white tick means a tie. The chart rescales to the largest absolute gap in the race. Hover over a bar to inspect the exact margin. The final recap identifies a comeback or the single ring where you lost the most ground. A tie alone never counts as a lead change.
 
